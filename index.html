@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1224">
+  <title>ドボンクイズ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-view="play">
+
+  <header class="topbar">
+    <h1 class="logo">ドボン<span>クイズ</span></h1>
+
+    <div class="controls play-only">
+      <select id="question-select" aria-label="問題を選択"></select>
+      <button id="btn-reshuffle" class="btn" type="button">並べ直す</button>
+      <button id="btn-edit" class="btn btn-ghost" type="button">問題を編集</button>
+    </div>
+
+    <div class="controls edit-only">
+      <button id="btn-back" class="btn btn-primary" type="button">ゲームに戻る</button>
+    </div>
+  </header>
+
+  <!-- ===== ゲーム画面 ===== -->
+  <main id="play-view" class="view play-only">
+    <section class="question-head">
+      <p id="q-number" class="q-number"></p>
+      <h2 id="q-title" class="q-title"></h2>
+      <div class="scores">
+        <div class="score score-correct">
+          <span class="score-label">〇 正解</span>
+          <span class="score-val"><b id="s-correct">0</b> / <span id="s-correct-total">0</span></span>
+        </div>
+        <div class="score score-dobon">
+          <span class="score-label">✕ ドボン</span>
+          <span class="score-val"><b id="s-dobon">0</b> / <span id="s-dobon-total">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div id="end-banner" class="end-banner" hidden>
+      <p id="end-text" class="end-text"></p>
+      <div class="end-actions">
+        <button id="btn-reveal" class="btn" type="button">残りを公開</button>
+        <button id="btn-again" class="btn btn-primary" type="button">もう一度</button>
+      </div>
+    </div>
+
+    <div id="board" class="board"></div>
+    <p id="empty-msg" class="empty-msg" hidden></p>
+  </main>
+
+  <!-- ===== 編集画面 ===== -->
+  <main id="edit-view" class="view edit-only">
+    <div class="editor">
+      <aside class="list-pane">
+        <div class="pane-head">
+          <h2>問題一覧</h2>
+          <button id="btn-add" class="btn btn-primary btn-sm" type="button">＋ 追加</button>
+        </div>
+        <ol id="q-list" class="q-list"></ol>
+        <div class="io">
+          <button id="btn-export" class="btn btn-sm" type="button">JSONで書き出し</button>
+          <label class="btn btn-sm file-btn">JSONを読み込み
+            <input id="file-import" type="file" accept=".json,application/json" hidden>
+          </label>
+          <button id="btn-export-js" class="btn btn-sm" type="button">questions.js を書き出し</button>
+          <button id="btn-reset" class="btn btn-sm btn-ghost" type="button">初期データに戻す</button>
+        </div>
+      </aside>
+
+      <section class="form-pane">
+        <p id="form-empty" class="empty-msg" hidden>問題がありません。「＋ 追加」から作成してください。</p>
+        <div id="form" class="form">
+          <div class="field">
+            <label for="f-title">問題文</label>
+            <input id="f-title" type="text" autocomplete="off">
+          </div>
+
+          <div class="field-row two">
+            <div class="field">
+              <label for="f-correct">正解リスト <span id="h-correct" class="hint"></span></label>
+              <textarea id="f-correct" rows="10" placeholder="1行に1つずつ入力"></textarea>
+            </div>
+            <div class="field">
+              <label for="f-dobon">ドボンリスト <span id="h-dobon" class="hint"></span></label>
+              <textarea id="f-dobon" rows="10" placeholder="1行に1つずつ入力"></textarea>
+            </div>
+          </div>
+
+          <div class="field-row three">
+            <div class="field">
+              <label for="f-cc">正解数</label>
+              <input id="f-cc" type="number" min="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="f-dc">ドボン数</label>
+              <input id="f-dc" type="number" min="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <span class="label">選択肢数</span>
+              <output id="f-total" class="total">0</output>
+            </div>
+          </div>
+
+          <ul id="f-msg" class="form-msg"></ul>
+
+          <div class="form-actions">
+            <button id="btn-up" class="btn btn-sm" type="button">↑ 上へ</button>
+            <button id="btn-down" class="btn btn-sm" type="button">↓ 下へ</button>
+            <button id="btn-dup" class="btn btn-sm" type="button">複製</button>
+            <button id="btn-delete" class="btn btn-sm btn-danger" type="button">削除</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== 確認モーダル ===== -->
+  <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-label" hidden>
+    <div class="modal-card">
+      <p id="confirm-label" class="modal-label">この選択肢でよろしいですか？</p>
+      <p id="confirm-text" class="modal-choice"></p>
+      <div class="modal-actions">
+        <button id="btn-cancel" class="btn btn-lg" type="button">キャンセル</button>
+        <button id="btn-ok" class="btn btn-primary btn-lg" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== カウントダウン ===== -->
+  <div id="countdown" class="overlay" hidden>
+    <p id="cd-choice" class="cd-choice"></p>
+    <div id="cd-num" class="cd-num">3</div>
+  </div>
+
+  <!-- ===== 結果発表 ===== -->
+  <div id="result" class="overlay result" hidden>
+    <div id="r-mark" class="result-mark"></div>
+    <p id="r-word" class="result-word"></p>
+    <p id="r-choice" class="result-choice"></p>
+    <p id="r-sub" class="result-sub"></p>
+    <p class="result-tap">タップで閉じる</p>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
