@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = 'dobonQuiz.questions.v1';
   const INDEX_KEY = 'dobonQuiz.current.v1';
-  const COUNT_SECONDS = 3;
+  const SUSPENSE_MS = 2000; // 「〇〇は…」を表示する時間
   const RESULT_AUTO_CLOSE_MS = 3000;
 
   const $ = (sel) => document.querySelector(sel);
@@ -95,9 +95,8 @@
     confirmText: $('#confirm-text'),
     btnOk: $('#btn-ok'),
     btnCancel: $('#btn-cancel'),
-    countdown: $('#countdown'),
-    cdChoice: $('#cd-choice'),
-    cdNum: $('#cd-num'),
+    suspense: $('#suspense'),
+    suspenseText: $('#suspense-text'),
     result: $('#result'),
     rMark: $('#r-mark'),
     rWord: $('#r-word'),
@@ -232,17 +231,21 @@
     busy = true;
     const cell = board.cells[i];
 
-    // countdown
-    els.cdChoice.textContent = cell.text;
-    els.countdown.hidden = false;
-    for (let n = COUNT_SECONDS; n >= 1; n--) {
-      els.cdNum.textContent = n;
-      els.cdNum.classList.remove('pop');
-      void els.cdNum.offsetWidth; // restart animation
-      els.cdNum.classList.add('pop');
-      await sleep(1000);
-    }
-    els.countdown.hidden = true;
+    // 「〇〇は…」
+    const t = els.suspenseText;
+    t.textContent = '';
+    const choice = document.createElement('span');
+    choice.textContent = cell.text;
+    const wa = document.createElement('span');
+    wa.className = 'wa';
+    wa.textContent = 'は…';
+    t.append(choice, wa);
+    t.classList.remove('recede');
+    els.suspense.hidden = false;
+    void t.offsetWidth; // restart animation
+    t.classList.add('recede');
+    await sleep(SUSPENSE_MS);
+    els.suspense.hidden = true;
 
     // reveal
     cell.opened = true;

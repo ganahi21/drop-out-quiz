@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1224">
+  <meta name="theme-color" content="#ea0029">
   <title>ドボンクイズ</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-view="play">
 
@@ -127,10 +127,9 @@
     </div>
   </div>
 
-  <!-- ===== カウントダウン ===== -->
-  <div id="countdown" class="overlay" hidden>
-    <p id="cd-choice" class="cd-choice"></p>
-    <div id="cd-num" class="cd-num">3</div>
+  <!-- ===== 「〇〇は…」 ===== -->
+  <div id="suspense" class="overlay suspense" hidden>
+    <p id="suspense-text" class="suspense-text"></p>
   </div>
 
   <!-- ===== 結果発表 ===== -->
@@ -143,7 +142,7 @@
   </div>
 
   <!-- ファイルを更新したら ?v= の数字を上げると、ブラウザのキャッシュが確実に更新されます -->
-  <script src="questions.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="questions.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
