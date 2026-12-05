@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b1224">
   <title>ドボンクイズ</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-view="play">
 
@@ -142,7 +142,8 @@
     <p class="result-tap">タップで閉じる</p>
   </div>
 
-  <script src="questions.js"></script>
-  <script src="app.js"></script>
+  <!-- ファイルを更新したら ?v= の数字を上げると、ブラウザのキャッシュが確実に更新されます -->
+  <script src="questions.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
