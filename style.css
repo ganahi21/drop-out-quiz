@@ -11,7 +11,7 @@
   --yellow: #f7aa00;
   --green: #1a8a4a;
   --green-hi: #22a35a;
-  --brand-grad: linear-gradient(120deg, var(--red) 0%, var(--orange) 65%, var(--yellow) 100%);
+  --brand-grad: linear-gradient(120deg, #ea0029 0%, #f31d33 45%, #ff4b2b 100%);
   --radius: 14px;
   color-scheme: light;
 }
@@ -200,7 +200,7 @@ body[data-view="edit"] .play-only { display: none !important; }
   width: 100%;
   display: flex; align-items: center; justify-content: center;
   padding: clamp(20px, 4vw, 40px) 16px;
-  background: linear-gradient(120deg, rgba(234, 0, 41, .9) 0%, rgba(255, 106, 0, .9) 65%, rgba(247, 170, 0, .9) 100%);
+  background: linear-gradient(120deg, rgba(234, 0, 41, .92) 0%, rgba(243, 29, 51, .92) 45%, rgba(255, 75, 43, .92) 100%);
   box-shadow: 0 10px 40px rgba(43, 36, 34, .3);
   overflow: hidden;
   animation: band-in .25s ease-out both;
