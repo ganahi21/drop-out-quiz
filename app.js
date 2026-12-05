@@ -81,7 +81,6 @@
   // ---------- play view ----------
   const els = {
     select: $('#question-select'),
-    qNumber: $('#q-number'),
     qTitle: $('#q-title'),
     sCorrect: $('#s-correct'),
     sCorrectTotal: $('#s-correct-total'),
@@ -146,7 +145,6 @@
 
   function renderPlay() {
     const q = questions[currentIndex];
-    els.qNumber.textContent = q ? `QUESTION ${currentIndex + 1}` : '';
     els.qTitle.textContent = q ? q.title : '';
 
     const s = stats();
@@ -174,11 +172,6 @@
       if (c.late) b.classList.add('late');
       b.disabled = c.opened || board.ended;
 
-      const num = document.createElement('span');
-      num.className = 'panel-num';
-      num.textContent = i + 1;
-      b.appendChild(num);
-
       if (c.opened) {
         const mark = document.createElement('span');
         mark.className = 'panel-mark';
@@ -194,7 +187,7 @@
 
       b.setAttribute('aria-label', c.opened
         ? `${c.text}：${c.type === 'correct' ? '正解' : 'ドボン'}`
-        : `${i + 1}番 ${c.text}`);
+        : c.text);
       b.addEventListener('click', () => onPanelClick(i));
       els.board.appendChild(b);
     });
