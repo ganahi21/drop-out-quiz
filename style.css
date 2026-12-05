@@ -195,7 +195,20 @@ body[data-view="edit"] .play-only { display: none !important; }
 }
 
 /* ---------- suspense ("〇〇は…") ---------- */
-.suspense { background: var(--brand-grad); color: #fff; overflow: hidden; }
+.suspense { background: rgba(43, 36, 34, .45); color: #fff; overflow: hidden; padding: 0; }
+.suspense-band {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(20px, 4vw, 40px) 16px;
+  background: linear-gradient(120deg, rgba(234, 0, 41, .9) 0%, rgba(255, 106, 0, .9) 65%, rgba(247, 170, 0, .9) 100%);
+  box-shadow: 0 10px 40px rgba(43, 36, 34, .3);
+  overflow: hidden;
+  animation: band-in .25s ease-out both;
+}
+@keyframes band-in {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
 .suspense-text {
   margin: 0; max-width: 92vw;
   text-align: center; font-weight: 900; line-height: 1.25;
@@ -212,7 +225,10 @@ body[data-view="edit"] .play-only { display: none !important; }
 }
 
 /* ---------- result ---------- */
-.result { cursor: pointer; text-align: center; background: rgba(255, 249, 247, .96); }
+.result { cursor: pointer; text-align: center; background: rgba(255, 249, 247, .7); }
+.result-mark, .result-word, .result-choice {
+  text-shadow: 0 0 6px #fff, 0 0 18px #fff, 0 0 32px rgba(255, 255, 255, .9);
+}
 .result-mark { font-size: clamp(160px, 45vw, 300px); font-weight: 900; line-height: 1; animation: stamp .35s cubic-bezier(.2, 1.6, .4, 1) both; }
 .result-word { margin: 4px 0 0; font-size: clamp(36px, 9vw, 64px); font-weight: 900; }
 .result-choice { margin: 6px 0 0; font-size: clamp(20px, 5vw, 30px); font-weight: 800; overflow-wrap: anywhere; }
