@@ -7,7 +7,7 @@
 // 選択肢数 = correctCount + dobonCount
 window.DEFAULT_QUESTIONS = [
   {
-    "title": "第77回NHK紅白歌合戦の出場歌手をすべて選べ",
+    "title": "今年（2026年・第77回）のNHK紅白歌合戦の出場歌手",
     "correct": [
       "ILLIT", "Ado", "石川さゆり", "AKB48", "高田みづえ", "ちゃんみな", "乃木坂46", "水森かおり",
       "YOASOBI", "Mrs. GREEN APPLE",
@@ -18,7 +18,7 @@ window.DEFAULT_QUESTIONS = [
     "dobonCount": 3
   },
   {
-    "title": "JOYSOUND 2026年カラオケ年間ランキング（総合）TOP10に入った曲をすべて選べ",
+    "title": "JOYSOUND 2026年カラオケ年間ランキング（総合）TOP10に入った曲",
     "correct": [
       "好きすぎて滅！", "伯方の塩", "怪獣の花唄", "IRIS OUT", "残酷な天使のテーゼ",
       "マリーゴールド", "サウダージ", "水平線", "ダーリン", "さよならエレジー"
