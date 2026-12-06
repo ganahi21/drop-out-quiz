@@ -12,7 +12,7 @@
   <meta property="og:description" content="正解の中に紛れた「ドボン」を避けて、正解をすべて選び切れ！">
   <meta property="og:url" content="https://ganahi21.github.io/drop-out-quiz/">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body data-view="play">
 
@@ -86,11 +86,11 @@
           <div class="field-row two">
             <div class="field">
               <label for="f-correct">正解リスト <span id="h-correct" class="hint"></span></label>
-              <textarea id="f-correct" rows="10" placeholder="1行に1つずつ入力（「イタリア|62件」のように | の後ろに書くと、開いた後のカードに補足として表示）"></textarea>
+              <textarea id="f-correct" rows="10" placeholder="1行に1つずつ入力（「曲名|1位|歌手名」のように | で区切ると、2つ目は開いた後、3つ目は開く前のカードに補足として表示）"></textarea>
             </div>
             <div class="field">
               <label for="f-dobon">ドボンリスト <span id="h-dobon" class="hint"></span></label>
-              <textarea id="f-dobon" rows="10" placeholder="1行に1つずつ入力（「エジプト|7件」のように | の後ろに書くと、開いた後のカードに補足として表示）"></textarea>
+              <textarea id="f-dobon" rows="10" placeholder="1行に1つずつ入力（「曲名|12位|歌手名」のように | で区切ると、2つ目は開いた後、3つ目は開く前のカードに補足として表示）"></textarea>
             </div>
           </div>
 
@@ -151,7 +151,7 @@
   </div>
 
   <!-- ファイルを更新したら ?v= の数字を上げると、ブラウザのキャッシュが確実に更新されます -->
-  <script src="questions.js?v=13"></script>
-  <script src="app.js?v=8"></script>
+  <script src="questions.js?v=14"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

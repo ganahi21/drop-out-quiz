@@ -153,6 +153,10 @@ body[data-view="edit"] .play-only { display: none !important; }
   font-size: .8em; font-weight: 700; opacity: .95;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .25);
 }
+.panel-hint {
+  font-size: .62em; font-weight: 600;
+  color: var(--muted); opacity: 1; text-shadow: none;
+}
 .panel-mark {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;

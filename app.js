@@ -18,11 +18,11 @@
   function uniq(list) { return [...new Set(list)]; }
   function parseLines(text) { return uniq(toList(text)); }
 
-  // 「表示名|補足」形式：補足はカードを開いた後にだけ表示する（| は全角の ｜ でも可）
+  // 「表示名|開いた後の補足|開く前の補足」形式（| は全角の ｜ でも可、2つ目・3つ目は省略可）
   function splitItem(raw) {
-    const m = String(raw).match(/^(.*?)\s*[|｜]\s*(.*)$/);
-    if (!m || !m[1]) return { text: String(raw), note: '' };
-    return { text: m[1], note: m[2] };
+    const parts = String(raw).split(/\s*[|｜]\s*/);
+    if (!parts[0]) return { text: String(raw), note: '', hint: '' };
+    return { text: parts[0], note: parts[1] || '', hint: parts[2] || '' };
   }
   const labelOf = (raw) => splitItem(raw).text;
 
@@ -192,16 +192,17 @@
       txt.textContent = c.text;
       b.appendChild(txt);
 
-      if (c.opened && c.note) {
+      const sub = c.opened ? c.note : c.hint;
+      if (sub) {
         const note = document.createElement('span');
-        note.className = 'panel-note';
-        note.textContent = c.note;
+        note.className = c.opened ? 'panel-note' : 'panel-note panel-hint';
+        note.textContent = sub;
         b.appendChild(note);
       }
 
       b.setAttribute('aria-label', c.opened
         ? `${c.text}：${c.type === 'correct' ? '正解' : 'ドボン'}${c.note ? `（${c.note}）` : ''}`
-        : c.text);
+        : `${c.text}${c.hint ? `（${c.hint}）` : ''}`);
       b.addEventListener('click', () => onPanelClick(i));
       els.board.appendChild(b);
     });
