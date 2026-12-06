@@ -30,14 +30,13 @@ window.DEFAULT_QUESTIONS = [
   {
     "title": "第77回NHK紅白歌合戦の出場歌手をすべて選べ",
     "correct": [
-      "ILLIT", "Ado", "杏里", "＝LOVE", "石川さゆり", "AKB48", "きゃりーぱみゅぱみゅ", "CUTIE STREET", "坂本冬美", "高田みづえ",
-      "ちゃんみな", "天童よしみ", "乃木坂46", "HANA", "FRUITS ZIPPER", "MISIA", "水森かおり", "森山良子", "YOASOBI", "渡辺美里",
-      "Ayumu Imazu", "Aぇ! group", "EBiDAN", "&TEAM", "King & Prince", "サカナクション", "純烈", "鈴木雅之", "SixTONES", "TM NETWORK",
-      "T.M.Revolution", "新浜レオン", "Vaundy", "BE:FIRST", "福山雅治", "マカロニえんぴつ", "Mrs. GREEN APPLE", "M!LK", "モナキ", "ゆず",
-      "L'Arc-en-Ciel", "稲葉浩志"
+      "ILLIT", "Ado", "=LOVE", "石川さゆり", "AKB48", "高田みづえ", "ちゃんみな", "乃木坂46", "HANA", "水森かおり",
+      "YOASOBI", "Mrs. GREEN APPLE",
+      "M!LK", "Ayumu Imazu", "Aぇ! group", "マカロニえんぴつ", "福山雅治", "ゆず", "T.M.Revolution", "鈴木雅之",
+      "TMNETWORK", "新浜レオン"
     ],
-    "dobon": [],
-    "correctCount": 10,
-    "dobonCount": 1
+    "dobon": ["timelesz", "松任谷由実", "King Gnu"],
+    "correctCount": 22,
+    "dobonCount": 3
   }
 ];
