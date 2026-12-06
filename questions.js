@@ -37,5 +37,17 @@ window.DEFAULT_QUESTIONS = [
     "dobon": ["エジプト|7件", "韓国|17件", "ポーランド|18件"],
     "correctCount": 17,
     "dobonCount": 3
+  },
+  {
+    "title": "実在する元素記号",
+    "correct": [
+      "Fe|鉄", "Na|ナトリウム", "Ca|カルシウム", "Au|金", "Cu|銅",
+      "He|ヘリウム", "Mg|マグネシウム", "Hg|水銀", "Zn|亜鉛", "Cl|塩素",
+      "No|ノーベリウム", "Am|アメリシウム", "At|アスタチン", "Nh|ニホニウム",
+      "Kr|クリプトン", "Cs|セシウム", "Db|ドブニウム"
+    ],
+    "dobon": ["Tu", "Ka", "Rd"],
+    "correctCount": 17,
+    "dobonCount": 3
   }
 ];
