@@ -117,7 +117,7 @@
     questions.forEach((q, i) => {
       const opt = document.createElement('option');
       opt.value = String(i);
-      opt.textContent = `Q${i + 1}. ${q.title}${playable(q) ? '' : '（未完成）'}`;
+      opt.textContent = `Q${i + 1}${playable(q) ? '' : '（未完成）'}`;
       els.select.appendChild(opt);
     });
     els.select.disabled = questions.length === 0;
