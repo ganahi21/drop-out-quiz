@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ea0029">
   <title>ドボンクイズ</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-view="play">
 
@@ -79,11 +79,11 @@
           <div class="field-row two">
             <div class="field">
               <label for="f-correct">正解リスト <span id="h-correct" class="hint"></span></label>
-              <textarea id="f-correct" rows="10" placeholder="1行に1つずつ入力"></textarea>
+              <textarea id="f-correct" rows="10" placeholder="1行に1つずつ入力（「イタリア|62件」のように | の後ろに書くと、開いた後のカードに補足として表示）"></textarea>
             </div>
             <div class="field">
               <label for="f-dobon">ドボンリスト <span id="h-dobon" class="hint"></span></label>
-              <textarea id="f-dobon" rows="10" placeholder="1行に1つずつ入力"></textarea>
+              <textarea id="f-dobon" rows="10" placeholder="1行に1つずつ入力（「エジプト|7件」のように | の後ろに書くと、開いた後のカードに補足として表示）"></textarea>
             </div>
           </div>
 
@@ -144,7 +144,7 @@
   </div>
 
   <!-- ファイルを更新したら ?v= の数字を上げると、ブラウザのキャッシュが確実に更新されます -->
-  <script src="questions.js?v=10"></script>
-  <script src="app.js?v=5"></script>
+  <script src="questions.js?v=11"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

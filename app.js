@@ -18,6 +18,14 @@
   function uniq(list) { return [...new Set(list)]; }
   function parseLines(text) { return uniq(toList(text)); }
 
+  // 「表示名|補足」形式：補足はカードを開いた後にだけ表示する（| は全角の ｜ でも可）
+  function splitItem(raw) {
+    const m = String(raw).match(/^(.*?)\s*[|｜]\s*(.*)$/);
+    if (!m || !m[1]) return { text: String(raw), note: '' };
+    return { text: m[1], note: m[2] };
+  }
+  const labelOf = (raw) => splitItem(raw).text;
+
   function normalize(q) {
     if (!q || typeof q !== 'object') return null;
     const correct = uniq(toList(q.correct));
@@ -121,8 +129,8 @@
     if (!playable(q)) { board = null; renderPlay(); return; }
     const { cc, dc } = effectiveCounts(q);
     const cells = [
-      ...sample(q.correct, cc).map((text) => ({ text, type: 'correct' })),
-      ...sample(q.dobon, dc).map((text) => ({ text, type: 'dobon' })),
+      ...sample(q.correct, cc).map((raw) => ({ ...splitItem(raw), type: 'correct' })),
+      ...sample(q.dobon, dc).map((raw) => ({ ...splitItem(raw), type: 'dobon' })),
     ];
     board = {
       cells: shuffle(cells).map((c) => ({ ...c, opened: false, late: false })),
@@ -184,8 +192,15 @@
       txt.textContent = c.text;
       b.appendChild(txt);
 
+      if (c.opened && c.note) {
+        const note = document.createElement('span');
+        note.className = 'panel-note';
+        note.textContent = c.note;
+        b.appendChild(note);
+      }
+
       b.setAttribute('aria-label', c.opened
-        ? `${c.text}：${c.type === 'correct' ? '正解' : 'ドボン'}`
+        ? `${c.text}：${c.type === 'correct' ? '正解' : 'ドボン'}${c.note ? `（${c.note}）` : ''}`
         : c.text);
       b.addEventListener('click', () => onPanelClick(i));
       els.board.appendChild(b);
@@ -420,7 +435,8 @@
     if (q.dobon.length && q.dobonCount > q.dobon.length) {
       msgs.push(['', `ドボン数がドボンリストの件数を超えています（${q.dobon.length}個で出題されます）。`]);
     }
-    const dup = q.correct.filter((x) => q.dobon.includes(x));
+    const dobonLabels = q.dobon.map(labelOf);
+    const dup = q.correct.map(labelOf).filter((x) => dobonLabels.includes(x));
     if (dup.length) msgs.push(['', `両方のリストに入っている項目があります：${dup.join('、')}`]);
 
     if (playable(q)) {
