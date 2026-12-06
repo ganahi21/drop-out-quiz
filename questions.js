@@ -16,5 +16,15 @@ window.DEFAULT_QUESTIONS = [
     "dobon": ["timelesz", "松任谷由実", "King Gnu"],
     "correctCount": 17,
     "dobonCount": 3
+  },
+  {
+    "title": "JOYSOUND 2026年カラオケ年間ランキング（総合）TOP10に入った曲をすべて選べ",
+    "correct": [
+      "好きすぎて滅！", "伯方の塩", "怪獣の花唄", "IRIS OUT", "残酷な天使のテーゼ",
+      "マリーゴールド", "サウダージ", "水平線", "ダーリン", "さよならエレジー"
+    ],
+    "dobon": ["小さな恋のうた", "ライラック"],
+    "correctCount": 10,
+    "dobonCount": 2
   }
 ];
