@@ -353,7 +353,7 @@
   const modified = new Set(); // question objects edited in this session
 
   function openEditor() {
-    if (busy) return;
+    if (busy || !canEdit) return;
     playingRef = questions[currentIndex] || null;
     modified.clear();
     editIndex = Math.min(currentIndex, Math.max(0, questions.length - 1));
@@ -577,6 +577,9 @@
   $('#btn-back').addEventListener('click', closeEditor);
 
   // ---------- init ----------
+  // 「問題を編集」は URL に ?edit を付けて開いたときだけ表示する（隠しコマンド）
+  const canEdit = new URLSearchParams(location.search).has('edit');
+  $('#btn-edit').hidden = !canEdit;
   populateSelect();
   newBoard();
 })();
